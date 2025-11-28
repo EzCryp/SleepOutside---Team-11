@@ -6,28 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sleep Outside | Home</title>
     <link rel="stylesheet" href="./css/style.css" />
-    <script>
-      // Early dedupe: remove duplicate top-level sections and observe for changes.
-      (function(){
-        function removeDups() {
-          try {
-            ['.hero', '.categories', '.products', 'header#main-header', 'footer#main-footer'].forEach(sel => {
-              const nodes = document.querySelectorAll(sel);
-              if (nodes.length > 1) {
-                Array.from(nodes).slice(1).forEach(n=>n.remove());
-                console.warn('Early dedupe removed duplicates for', sel);
-              }
-            });
-          } catch(e) { console.error('removeDups err', e); }
-        }
-        removeDups();
-        try {
-          const obs = new MutationObserver(() => removeDups());
-          obs.observe(document.documentElement || document.body, { childList:true, subtree:true });
-          window.__dedupeObserver = obs;
-        } catch(e){}
-      })();
-    </script>
+    <!-- homepage inline scripts removed to match preview build output -->
     <script src="./js/main.js" type="module"></script>
   </head>
 
@@ -37,8 +16,8 @@
       <!-- Hero section -->
       <div class="hero">
         <img
-          src="./images/banner-sm.jpg"
-          srcset="./images/banner-sm.jpg 500w, ./images/banner.jpg"
+          src="/images/banner-sm.jpg"
+          srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
           alt="image of a high mountain lake"
         />
         <div class="logo logo--square">
@@ -53,34 +32,34 @@
         </div>
       </div>
 
-      <section class="categories">
-        <h2>Shop by Category</h2>
-        <div class="category-grid">
-          <div class="category-item">
-            <a href="./product_listing/index.html?category=tents">
-              <img src="./images/tents.png" alt="Tents" style="width: 100px; height: 100px; display: block; margin: 0 auto;">
-              <h3>Tents</h3>
+      <!-- Product categories (grid list) -->
+      <section class="products">
+        <ul class="product-grid">
+          <li>
+            <a href="/product_listing/?category=tents">
+              <img src="/images/tents.png" alt="Tents" />
+              <h2>Tents</h2>
             </a>
-          </div>
-          <div class="category-item">
-            <a href="./product_listing/index.html?category=backpacks">
-              <img src="./images/backpacks.png" alt="Backpacks" style="width: 100px; height: 100px; display: block; margin: 0 auto;">
-              <h3>Backpacks</h3>
+          </li>
+          <li>
+            <a href="/product_listing/?category=backpacks">
+              <img src="/images/backpacks.png" alt="Backpacks" />
+              <h2>Backpacks</h2>
             </a>
-          </div>
-          <div class="category-item">
-            <a href="./product_listing/index.html?category=sleeping-bags">
-              <img src="./images/sleepingbags.png" alt="Sleeping Bags" style="width: 100px; height: 100px; display: block; margin: 0 auto;">
-              <h3>Sleeping Bags</h3>
+          </li>
+          <li>
+            <a href="/product_listing/?category=sleeping-bags">
+              <img src="/images/sleepingbags.png" alt="Sleeping Bags" />
+              <h2>Sleeping Bags</h2>
             </a>
-          </div>
-          <div class="category-item">
-            <a href="./product_listing/index.html?category=hammocks">
-              <img src="./images/hammocks.png" alt="Hammocks" style="width: 100px; height: 100px; display: block; margin: 0 auto;">
-              <h3>Hammocks</h3>
+          </li>
+          <li>
+            <a href="/product_listing/?category=hammocks">
+              <img src="/images/hammocks.png" alt="Hammocks" />
+              <h2>Hammocks</h2>
             </a>
-          </div>
-        </div>
+          </li>
+        </ul>
       </section>
 
 
@@ -91,11 +70,7 @@
         </ul>
       </section>
 
-      <!-- Top products -->
-      <section class="products">
-        <h2>Top Products</h2>
-        <ul class="product-list"></ul>
-      </section>
+      <!-- (duplicate Top products removed) -->
     </main>
     <footer id="main-footer"></footer>
   </body>
