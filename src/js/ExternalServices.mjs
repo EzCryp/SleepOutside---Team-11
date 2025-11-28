@@ -37,4 +37,33 @@ export default class ExternalServices {
     return data.Result;
   }
 
+  async checkout(order) {
+    if (!baseURL) {
+      throw new Error('Server base URL not configured');
+    }
+
+    const res = await fetch(`${baseURL}checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order)
+    });
+
+    // Try to parse response body even on non-OK to extract errors
+    const text = await res.text();
+    let parsed = null;
+    try {
+      parsed = text ? JSON.parse(text) : null;
+    } catch (err) {
+      // ignore parse error
+    }
+
+    if (res.ok) {
+      return parsed || { ok: true };
+    }
+
+    const err = new Error(parsed?.message || `Request failed: ${res.status}`);
+    err.response = parsed;
+    throw err;
+  }
+
 }

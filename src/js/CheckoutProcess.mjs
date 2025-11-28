@@ -96,18 +96,16 @@ export default class CheckoutProcess {
     };
 
     try {
-      const response = await fetch("https://wdd330-backend.onrender.com:3000/checkout", options);
-      const result = await response.json();
-      console.log("Server response:", result);
+      // Use ExternalServices.checkout which uses VITE_SERVER_URL
+      const response = await services.checkout(order);
+      // Return a structured result for callers to inspect
+      return { ok: true, data: response };
     } catch (err) {
       console.error("Checkout error:", err);
-    }
-
-    try {
-      const response = await services.checkout(order);
-      console.log(response);
-    } catch (err) {
-      console.log(err);
+      // Normalize error object for the caller
+      const message = err?.message || 'Unknown checkout error';
+      const response = err?.response || null;
+      return { ok: false, message, response };
     }
   }
 }
