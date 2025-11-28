@@ -7,6 +7,16 @@ export function setLocalStorage(key, data) {
   localStorage.setItem(key, JSON.stringify(data));
 }
 
+// Get a query parameter value by name
+export function getParam(name) {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  } catch (err) {
+    return null;
+  }
+}
+
 // Badge shows total items including repeats
 export function updateCartBadge() {
   const cartItems = getLocalStorage("so-cart") || [];
@@ -118,6 +128,19 @@ export function formDataToJSON(formElement) {
   });
 
   return convertedJSON;
+}
+
+export function getDiscountInfo(product) {
+  const finalPrice = product.FinalPrice || product.Price || 0;
+  const suggestedPrice = product.SuggestedRetailPrice || product.MSRP || finalPrice;
+  const isDiscounted = finalPrice < suggestedPrice && suggestedPrice > 0;
+  const discountPercent = isDiscounted
+    ? Math.round(((suggestedPrice - finalPrice) / suggestedPrice) * 100)
+    : 0;
+  const discountAmount = isDiscounted
+    ? (suggestedPrice - finalPrice).toFixed(2)
+    : 0;
+  return { isDiscounted, discountPercent, discountAmount, finalPrice, suggestedPrice };
 }
 
 // Validation functions
